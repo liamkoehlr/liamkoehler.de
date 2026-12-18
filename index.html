@@ -79,6 +79,7 @@ main,.banner{cursor:pointer}main>*{cursor:auto}
 nav.switch{flex-direction:row;position:fixed;z-index:9;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;font-size:13px}
 nav.switch a{display:block;font-weight:500;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap;min-height:36px}
 nav.switch a.on{background:var(--ink);color:#fff}
+#toast{position:fixed;z-index:20;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.85)}#toast a{background:#0a0a0a;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:500}#toast button{border:0;background:none;font-size:20px;width:36px;height:36px;cursor:pointer;color:#555}
 @media(prefers-reduced-motion:reduce){.strip div{animation:none}nav a,.ar{transition:none}}
 
 </style>
@@ -124,9 +125,12 @@ const sm=matchMedia('(max-width:700px)');
 addEventListener('click',e=>{if(!sm.matches||scrollY>40)return;const t=e.target;if(t===document.querySelector('main')||t===bn||t===document.body||t.classList?.contains('top')){document.querySelector('.id').scrollIntoView({behavior:mq.matches?'smooth':'auto'})}});
 /* App-Links: auf dem Handy direkt die App öffnen (Android: intent mit Web-Fallback, iOS: App-Schema mit Web-Fallback) */
 const ua=navigator.userAgent,isA=/Android/i.test(ua),isI=/iPhone|iPad|iPod/i.test(ua);
+const toast=l=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='glass';document.body.appendChild(t)}
+ t.innerHTML=`<span>App not opening?</span><a href="${l.u}" target="_blank" rel="noopener">Open ${l.t} on web</a><button aria-label="Close">×</button>`;t.querySelector('button').onclick=()=>t.remove()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(window.__ft);document.getElementById('toast')?.remove()}});
 const openApp=(l,e)=>{
  if(isA&&l.ap){e.preventDefault();const w=new URL(l.u);location.href=`intent://${w.host}${w.pathname}#Intent;scheme=https;package=${l.ap};S.browser_fallback_url=${encodeURIComponent(l.u)};end`;return}
- if(isI&&l.ios){e.preventDefault();let gone=0;const h=()=>{if(document.hidden)gone=1};document.addEventListener('visibilitychange',h);location.href=l.ios;setTimeout(()=>{document.removeEventListener('visibilitychange',h);if(!gone&&!document.hidden)location.href=l.u},1500)}
+ if(isI&&l.ios){e.preventDefault();location.href=l.ios;clearTimeout(window.__ft);window.__ft=setTimeout(()=>{if(!document.hidden)toast(l)},2500)}
 };
 document.getElementById('links').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)openApp(L[a.dataset.k],e)});
 document.getElementById('links').innerHTML=L.map(l=>l.soon
