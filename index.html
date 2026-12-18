@@ -112,8 +112,8 @@ const I={
 /* Links hier pflegen. soon:1 = ausgegraut mit "Coming soon" */
 const L=[
  {i:'ig',t:'Instagram',s:'@liamkoehlr',u:'https://www.instagram.com/liamkoehlr/'},
- {i:'tt',t:'TikTok',s:'@liamkoehlr',u:'https://www.tiktok.com/@liamkoehlr'},
- {i:'yt',t:'YouTube',s:'@liamkoehlr',u:'https://www.youtube.com/@liamkoehlr'},
+ {i:'tt',t:'TikTok',s:'@liamkoehlr',u:'https://www.tiktok.com/@liamkoehlr',ap:'com.zhiliaoapp.musically'},
+ {i:'yt',t:'YouTube',s:'@liamkoehlr',u:'https://www.youtube.com/@liamkoehlr',ap:'com.google.android.youtube',ios:'vnd.youtube://www.youtube.com/@liamkoehlr'},
  {i:'mail',t:'Inquiries',s:'kontakt@liamkoehler.de',u:'mailto:kontakt@liamkoehler.de'},
  {i:'lut',t:'LUTs & Powergrades',s:'Get my looks',soon:1}
 ];
@@ -122,9 +122,16 @@ const mq=matchMedia('(max-width:700px) and (prefers-reduced-motion:no-preference
 addEventListener('scroll',()=>{if(tk||!mq.matches)return;tk=1;requestAnimationFrame(()=>{const y=Math.max(0,scrollY),d=document.querySelector('.id').getBoundingClientRect().top+y-20;bn.style.setProperty('--p',(y*.5)+'px');bn.style.setProperty('--f',Math.min(1,y/Math.max(1,d)).toFixed(3));tk=0})},{passive:true});
 const sm=matchMedia('(max-width:700px)');
 addEventListener('click',e=>{if(!sm.matches||scrollY>40)return;const t=e.target;if(t===document.querySelector('main')||t===bn||t===document.body||t.classList?.contains('top')){document.querySelector('.id').scrollIntoView({behavior:mq.matches?'smooth':'auto'})}});
+/* App-Links: auf dem Handy direkt die App öffnen (Android: intent mit Web-Fallback, iOS: App-Schema mit Web-Fallback) */
+const ua=navigator.userAgent,isA=/Android/i.test(ua),isI=/iPhone|iPad|iPod/i.test(ua);
+const openApp=(l,e)=>{
+ if(isA&&l.ap){e.preventDefault();const w=new URL(l.u);location.href=`intent://${w.host}${w.pathname}#Intent;scheme=https;package=${l.ap};S.browser_fallback_url=${encodeURIComponent(l.u)};end`;return}
+ if(isI&&l.ios){e.preventDefault();let gone=0;const h=()=>{if(document.hidden)gone=1};document.addEventListener('visibilitychange',h);location.href=l.ios;setTimeout(()=>{document.removeEventListener('visibilitychange',h);if(!gone&&!document.hidden)location.href=l.u},1500)}
+};
+document.getElementById('links').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)openApp(L[a.dataset.k],e)});
 document.getElementById('links').innerHTML=L.map(l=>l.soon
  ?`<a class="glass soon" aria-disabled="true"><span class="ic">${I[l.i]}</span><span class="t">${l.t}<small>${l.s}</small></span><span class="badge">Coming soon</span></a>`
- :`<a class="glass" href="${l.u}"${l.u.startsWith('mailto:')?'':' target="_blank" rel="noopener"'}><span class="ic">${I[l.i]}</span><span class="t">${l.t}<small>${l.s}</small></span>${ar}</a>`).join('');
+ :`<a class="glass" data-k="${L.indexOf(l)}" href="${l.u}"${l.u.startsWith('mailto:')?'':' target="_blank" rel="noopener"'}><span class="ic">${I[l.i]}</span><span class="t">${l.t}<small>${l.s}</small></span>${ar}</a>`).join('');
 }
 </script>
 </body>
