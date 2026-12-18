@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liam Köhler · Links</title>
+<meta name="claude:search" content="A personal link-in-bio page for a photographer and filmmaker with a monogram logo, an optional colour photo banner or colour profile photo, and frosted liquid glass link buttons for Instagram, TikTok, YouTube and contact, plus a greyed out coming soon item. Clean black on white design with a colour photo that fades in from the side. Similar to a Linktree page.">
+<meta name="description" content="Liam Köhler: Instagram, TikTok, YouTube and contact.">
+<meta property="og:title" content="Liam Köhler">
+<meta property="og:image" content="https://liamkoehler.de/img/color.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,800;1,800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0a0a0a;--mute:#6f6f6f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.top{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.top img{width:34px;height:auto;opacity:.9}
+.pill{font:500 13px/1 Inter,sans-serif;color:var(--ink);padding:10px 14px;border-radius:999px;text-decoration:none}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:clamp(48px,12vh,120px) 20px 0;display:flex;flex-direction:column}
+.glass{position:relative;isolation:isolate;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);border:1px solid rgba(0,0,0,.07);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.25),0 14px 34px -18px rgba(0,0,0,.28)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 68%,rgba(255,255,255,.3) 100%);pointer-events:none}
+
+.id{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px}
+.av{width:88px;height:88px;flex:none;border-radius:26px;padding:4px}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:22px;display:block}
+h1{font:800 clamp(34px,9vw,46px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0}
+.role{margin:6px 0 0;color:#2a2a2a;font-weight:500}
+nav{display:flex;flex-direction:column;gap:10px}
+nav a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 18px 10px 10px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:500;transition:transform .35s cubic-bezier(.2,.9,.25,1.2),box-shadow .3s}
+nav a:hover{transform:translateY(-2px)}
+nav a:active{transform:scale(.97)}
+nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ic{width:44px;height:44px;flex:none;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.ic svg{width:21px;height:21px}
+.t{flex:1;line-height:1.25}
+.t small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.ar{opacity:.35;transition:opacity .2s,transform .2s}
+nav a:hover .ar{opacity:1;transform:translate(2px,-2px)}
+nav .soon{pointer-events:none;background:rgba(255,255,255,.35);border-style:dashed;border-color:rgba(0,0,0,.18);box-shadow:none;color:#9a9a9a}
+nav .soon .ic{background:#e9e9e9;color:#a5a5a5}
+.soon .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badge{font:600 11px/1 Inter,sans-serif;padding:7px 10px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
+.strip{margin:48px 0 0;overflow:hidden;position:relative}
+.strip div{display:flex;width:max-content;animation:slide 90s linear infinite}
+.strip img{height:clamp(64px,12vw,96px);opacity:.9;width:auto;display:block}
+@keyframes slide{to{transform:translateX(-50%)}}
+footer{max-width:480px;margin:0 auto;padding:40px 20px 40px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--mute)}
+footer img{width:22px}
+.banner{display:none;position:absolute;inset:0 0 auto;height:clamp(300px,52vh,480px);background:url(img/color.jpg) 50% 12%/cover;z-index:0}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.7) 75%,#fff 100%)}
+[data-v=b] .banner,[data-v=c] .banner{display:block}
+[data-v=b] .banner{height:clamp(480px,78vh,700px);background-position:50% 18%}
+[data-v=b] .banner::after{background:linear-gradient(180deg,rgba(255,255,255,0) 58%,rgba(255,255,255,.75) 86%,#fff 100%)}
+[data-v=b] main{padding-top:clamp(340px,58vh,520px)}
+[data-v=c] .banner{left:auto;right:0;height:clamp(560px,100vh,860px);aspect-ratio:3/2;background-position:center;transform:translateX(20%)}
+[data-v=c] .banner::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.75) 10%,rgba(255,255,255,0) 32%),linear-gradient(180deg,rgba(255,255,255,0) 72%,#fff 100%)}
+[data-v=c] footer{max-width:1120px}
+[data-v=c] .top,[data-v=c] main{max-width:1120px}
+[data-v=c] main{padding-top:clamp(90px,20vh,200px);align-items:flex-start}
+[data-v=c] main>*{width:min(440px,100%)}
+@media(max-width:700px){
+html,body{overflow-x:clip;overscroll-behavior-x:none}
+html{scroll-snap-type:y mandatory}
+.snap0{position:absolute;top:0;height:1px;width:1px;scroll-snap-align:start}
+[data-v=c] .id{scroll-snap-align:start;scroll-margin-top:20px}
+[data-v=c] .banner{left:0;right:0;width:auto;aspect-ratio:auto;height:640px;background-position:50% 0;transform:translate3d(0,var(--p,0px),0);opacity:calc(1 - var(--f,0));will-change:transform,opacity}
+[data-v=c] .banner::after{background:linear-gradient(180deg,rgba(255,255,255,0) 68%,rgba(255,255,255,.8) 88%,#fff 100%)}
+[data-v=c] main{padding-top:max(520px,calc(100svh - 220px))}
+[data-v=c] .id{align-items:center;gap:14px;margin-bottom:18px;width:100%}
+[data-v=c] h1{font-size:34px}
+[data-v=c] .role{display:none}
+.top img{filter:invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+main,.banner{cursor:pointer}main>*{cursor:auto}
+[data-v=c] footer{padding-bottom:max(40px,calc(100svh - 540px))}
+.soon .t{white-space:normal}.badge{padding:6px 8px;font-size:11px}
+}
+.av img.c{object-position:50% 50%}
+.av img.bw,[data-v=b] .av img.c,[data-v=c] .av img.c{display:none}
+[data-v=b] .av img.bw,[data-v=c] .av img.bw{display:block}
+[data-v=a] .av{width:104px;height:104px;border-radius:30px}[data-v=a] .av img{border-radius:26px}
+nav.switch{flex-direction:row;position:fixed;z-index:9;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;font-size:13px}
+nav.switch a{display:block;font-weight:500;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap;min-height:36px}
+nav.switch a.on{background:var(--ink);color:#fff}
+@media(prefers-reduced-motion:reduce){.strip div{animation:none}nav a,.ar{transition:none}}
+
+</style>
+</head>
+<body data-v="c">
+<div class="snap0" aria-hidden="true"></div>
+<div class="banner" aria-hidden="true"></div>
+<header class="top">
+  <img src="img/logo.png" alt="LK">
+  <span class="pill glass">liamkoehler.de</span>
+</header>
+<main>
+  <div class="id">
+    <div class="av glass"><img class="c" src="img/avatar-color.jpg" alt="Liam Köhler"><img class="bw" src="img/portrait.jpg" alt="Liam Köhler"></div>
+    <div>
+      <h1>Liam Köhler</h1>
+      <p class="role">living life atm.</p>
+    </div>
+  </div>
+  <nav id="links"></nav>
+</main>
+<footer><span>© 2026 Liam Köhler</span><img src="img/logo.png" alt=""></footer>
+<script>
+{
+const I={
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.7 3.8 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.4A5.7 5.7 0 1 1 11 9.6v3.2a2.6 2.6 0 1 0 2.4 2.6V3h3.1z"/></svg>',
+ yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12c0 1.3.1 2.6.4 3.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.2V8.8l5.2 3.2-5.2 3.2z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+ lut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12 4.5 7M12 12l7.5-5"/></svg>'
+};
+/* Links hier pflegen. soon:1 = ausgegraut mit "Coming soon" */
+const L=[
+ {i:'ig',t:'Instagram',s:'@liamkoehlr',u:'https://www.instagram.com/liamkoehlr/'},
+ {i:'tt',t:'TikTok',s:'@liamkoehlr',u:'https://www.tiktok.com/@liamkoehlr'},
+ {i:'yt',t:'YouTube',s:'@liamkoehlr',u:'https://www.youtube.com/@liamkoehlr'},
+ {i:'mail',t:'Kontakt',s:'kontakt@liamkoehler.de',u:'mailto:kontakt@liamkoehler.de'},
+ {i:'lut',t:'LUTs & Powergrades',s:'Get my looks',soon:1}
+];
+const ar='<svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+const mq=matchMedia('(max-width:700px) and (prefers-reduced-motion:no-preference)'),bn=document.querySelector('.banner');let tk=0;
+addEventListener('scroll',()=>{if(tk||!mq.matches)return;tk=1;requestAnimationFrame(()=>{const y=Math.max(0,scrollY),d=document.querySelector('.id').getBoundingClientRect().top+y-20;bn.style.setProperty('--p',(y*.5)+'px');bn.style.setProperty('--f',Math.min(1,y/Math.max(1,d)).toFixed(3));tk=0})},{passive:true});
+const sm=matchMedia('(max-width:700px)');
+addEventListener('click',e=>{if(!sm.matches||scrollY>40)return;const t=e.target;if(t===document.querySelector('main')||t===bn||t===document.body||t.classList?.contains('top')){document.querySelector('.id').scrollIntoView({behavior:mq.matches?'smooth':'auto'})}});
+document.getElementById('links').innerHTML=L.map(l=>l.soon
+ ?`<a class="glass soon" aria-disabled="true"><span class="ic">${I[l.i]}</span><span class="t">${l.t}<small>${l.s}</small></span><span class="badge">Coming soon</span></a>`
+ :`<a class="glass" href="${l.u}"${l.u.startsWith('mailto:')?'':' target="_blank" rel="noopener"'}><span class="ic">${I[l.i]}</span><span class="t">${l.t}<small>${l.s}</small></span>${ar}</a>`).join('');
+}
+</script>
+</body>
+</html>
