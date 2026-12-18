@@ -61,18 +61,15 @@ footer img{width:22px}
 [data-v=c] main>*{width:min(440px,100%)}
 @media(max-width:700px){
 html,body{overflow-x:clip;overscroll-behavior-x:none}
-html{scroll-snap-type:y mandatory}
-.snap0{position:absolute;top:0;height:1px;width:1px;scroll-snap-align:start}
-[data-v=c] .id{scroll-snap-align:start;scroll-margin-top:20px}
 [data-v=c] .banner{left:0;right:0;width:auto;aspect-ratio:auto;height:640px;background-position:50% 0;transform:translate3d(0,var(--p,0px),0);opacity:calc(1 - var(--f,0));will-change:transform,opacity}
 [data-v=c] .banner::after{background:linear-gradient(180deg,rgba(255,255,255,0) 68%,rgba(255,255,255,.8) 88%,#fff 100%)}
 [data-v=c] main{padding-top:max(520px,calc(100svh - 220px))}
 [data-v=c] .id{align-items:center;gap:14px;margin-bottom:18px;width:100%}
 [data-v=c] h1{font-size:34px}
 [data-v=c] .role{display:none}
+[data-v=c] .id{scroll-margin-top:20px}
 .top img{filter:invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.35))}
 main,.banner{cursor:pointer}main>*{cursor:auto}
-[data-v=c] footer{padding-bottom:max(40px,calc(100svh - 540px))}
 .soon .t{white-space:normal}.badge{padding:6px 8px;font-size:11px}
 }
 .av img.c{object-position:50% 50%}
@@ -87,7 +84,6 @@ nav.switch a.on{background:var(--ink);color:#fff}
 </style>
 </head>
 <body data-v="c">
-<div class="snap0" aria-hidden="true"></div>
 <div class="banner" aria-hidden="true"></div>
 <header class="top">
   <img src="img/logo.png" alt="LK">
