@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liam Köhler · Portfolio</title>
+<meta name="claude:search" content="A portfolio page for a photographer and filmmaker with a featured project, a grid of vertical social reels, spec ads and longer projects, filter tabs and a contact block. Clean black on white design with frosted liquid glass buttons. Similar to a creative showreel or work gallery.">
+<meta name="description" content="Selected work by Liam Köhler: social pieces, spec work and projects.">
+<meta property="og:title" content="Liam Köhler · Portfolio">
+<meta property="og:image" content="https://liamkoehler.de/img/color.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,800;1,800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0a0a0a;--mute:#6f6f6f;--line:rgba(0,0,0,.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.glass{position:relative;isolation:isolate;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);backdrop-filter:blur(18px) saturate(1.8) brightness(1.08);border:1px solid rgba(0,0,0,.07);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.25),0 14px 34px -18px rgba(0,0,0,.28)}
+
+/* Kopfzeile */
+.top{position:sticky;top:0;z-index:5;padding:14px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.top img{width:34px;height:auto;display:block}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 Inter,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none}
+.pill svg{width:14px;height:14px}
+
+/* Intro */
+.intro{padding:clamp(40px,10vh,110px) 0 28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end}
+.av{width:88px;height:88px;border-radius:26px;padding:4px}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:22px;display:block}
+h1{font:800 clamp(40px,8vw,84px)/.95 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0}
+.lead{grid-column:1/-1;max-width:560px;margin:8px 0 0;color:#2a2a2a;font-size:17px}
+
+/* Filter */
+.filter{position:sticky;top:70px;z-index:4;display:flex;gap:4px;padding:4px;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:10px 0 0}
+.filter::-webkit-scrollbar{display:none}
+.filter button{font:500 14px/1 Inter,sans-serif;border:0;background:none;color:var(--ink);padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.filter button.on{background:var(--ink);color:#fff}
+.filter button span{opacity:.5;margin-left:4px;font-size:12px}
+
+/* Abschnitte */
+section{padding:56px 0 0}
+section[hidden]{display:none}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+h2{font:800 clamp(24px,4vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0}
+.head p{margin:0;color:var(--mute);font-size:14px}
+
+/* Kacheln */
+.grid{display:grid;gap:14px}
+.social .grid{grid-template-columns:repeat(4,1fr)}
+.spec .grid,.projects .grid{grid-template-columns:repeat(2,1fr)}
+.card{display:block;width:100%;text-decoration:none;cursor:pointer;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit}
+.media{position:relative;overflow:hidden;border-radius:22px;background:#f1f1f1;aspect-ratio:9/16;transition:transform .45s cubic-bezier(.2,.9,.25,1.1)}
+.spec .media,.projects .media{aspect-ratio:16/9}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#f4f4f4 0 14px,#eeeeee 14px 28px)}
+.ph b{position:absolute;left:14px;top:14px;font:600 11px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9a9a9a}
+.play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:999px;display:grid;place-items:center;transition:transform .3s}
+.play svg{width:18px;height:18px;margin-left:3px}
+.card:hover .media{transform:translateY(-3px)}
+.card:hover .play{transform:scale(1.08)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:24px}
+.meta{padding:12px 4px 0}
+.meta strong{display:block;font-weight:500;line-height:1.3}
+.meta span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+
+/* Großes Projekt oben */
+.feature .media{aspect-ratio:21/9}
+.feature .meta{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;padding-top:16px}
+.feature .meta strong{font:800 clamp(22px,3.4vw,32px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em}
+.feature .meta p{margin:6px 0 0;color:#2a2a2a;max-width:560px}
+.tag{font:600 11px/1 Inter,sans-serif;padding:7px 10px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
+
+/* Kontakt am Ende */
+.cta{margin:80px 0 0;padding:clamp(28px,5vw,48px);border-radius:30px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h3{font:800 clamp(26px,4.2vw,40px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0}
+.cta p{margin:6px 0 0;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;text-decoration:none;font-weight:500;white-space:nowrap}
+.btn.dark{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+footer{padding:40px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+footer img{width:22px}
+
+/* Ansicht groß */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+dialog::backdrop{background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.lb{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:64px 20px 28px}
+.lb .media{width:auto;height:min(76vh,100%);max-width:100%;box-shadow:0 30px 80px -30px rgba(0,0,0,.4)}
+.lb .media.w{width:min(1000px,100%);height:auto}
+.lb .meta{text-align:center;padding:0}
+.lb .meta p{margin:6px auto 0;max-width:520px;color:#2a2a2a;font-size:14px}
+.x{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:999px;font-size:22px;cursor:pointer;color:var(--ink)}
+
+@media(max-width:900px){.social .grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+ .intro{grid-template-columns:1fr;gap:16px;padding-top:36px}
+ .av{width:72px;height:72px;border-radius:22px}.av img{border-radius:18px}
+ .lead{font-size:16px;margin:0}
+ .filter{top:64px}
+ section{padding-top:44px}
+ .social .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .spec .grid,.projects .grid{grid-template-columns:1fr}
+ .media{border-radius:18px}
+ .feature .media{aspect-ratio:4/5}
+ .feature .meta{flex-direction:column;align-items:flex-start}
+ .play{width:46px;height:46px;margin:-23px 0 0 -23px}
+ .cta{border-radius:26px}
+ .btns,.btn{width:100%}.btn{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.media,.play{transition:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="../" aria-label="Back to links"><img src="../img/logo.png" alt="LK"></a>
+    <a class="pill glass" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All links</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div class="av glass"><img src="../img/portrait.jpg" alt="Liam Köhler"></div>
+    <h1>Selected<br>work.</h1>
+    <p class="lead">Photo and video by Liam Köhler. Mostly social content, plus spec work and bigger projects in the direction I'm heading.</p>
+  </div>
+
+  <div class="filter glass" role="tablist" id="filter"></div>
+
+  <section class="feature" data-cat="projects" id="s-feature"></section>
+  <section class="social" data-cat="social" id="s-social"></section>
+  <section class="spec" data-cat="spec" id="s-spec"></section>
+  <section class="projects" data-cat="projects" id="s-projects"></section>
+
+  <div class="cta glass">
+    <div>
+      <h3>Let's work together.</h3>
+      <p>Shoots, social content, collabs.</p>
+    </div>
+    <div class="btns">
+      <a class="btn dark" href="mailto:kontakt@liamkoehler.de">kontakt@liamkoehler.de</a>
+      <a class="btn glass" href="https://www.instagram.com/liamkoehlr/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Liam Köhler</span><img src="../img/logo.png" alt=""></div></footer>
+
+<dialog id="lb"><div class="lb" id="lbin"></div><button class="x glass" aria-label="Close" onclick="lb.close()">×</button></dialog>
+
+<script>
+{
+/* ======== Pieces hier pflegen ========
+   cat: 'social' | 'spec' | 'projects'
+   feature:1 = großes Projekt ganz oben (eins reicht)
+   src: Bild/Vorschaubild (z. B. 'img/xyz.jpg'), video: MP4 (optional), url: Link zum Original (optional)
+   Ohne src wird ein grauer Platzhalter gezeigt. */
+const P=[
+ {cat:'projects',feature:1,t:'Big project title',c:'Client / Personal · 2026',d:'One or two lines about the idea, your role and what came out of it.'},
+ {cat:'social',t:'Reel title',c:'Brand · 2026'},
+ {cat:'social',t:'Reel title',c:'Brand · 2026'},
+ {cat:'social',t:'Reel title',c:'Brand · 2025'},
+ {cat:'social',t:'Reel title',c:'Brand · 2025'},
+ {cat:'social',t:'Reel title',c:'Brand · 2025'},
+ {cat:'social',t:'Reel title',c:'Brand · 2025'},
+ {cat:'social',t:'Reel title',c:'Brand · 2024'},
+ {cat:'social',t:'Reel title',c:'Brand · 2024'},
+ {cat:'spec',t:'Spec ad title',c:'Spec for Brand · 2026',d:'Short idea behind the spot.'},
+ {cat:'spec',t:'Spec ad title',c:'Spec for Brand · 2025',d:'Short idea behind the spot.'},
+ {cat:'projects',t:'Project title',c:'Music video / Short film · 2025',d:'What it is and your role.'},
+ {cat:'projects',t:'Project title',c:'Photo series · 2025',d:'What it is and your role.'}
+];
+const S={
+ social:{h:'Social',p:'Reels & TikToks'},
+ spec:{h:'Spec work',p:'Self-initiated ads'},
+ projects:{h:'Projects',p:'Longer pieces'}
+};
+const playI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const fmt={social:'9:16',spec:'16:9',projects:'16:9'};
+const media=(p,big)=>`<div class="media${big&&p.cat!=='social'?' w':''}">${
+  big&&p.video?`<video src="${p.video}" ${p.src?`poster="${p.src}"`:''} controls autoplay playsinline></video>`
+  :p.src?`<img src="${p.src}" alt="" loading="lazy">`:`<div class="ph"><b>${p.feature&&!big?'Featured project':fmt[p.cat]+' placeholder'}</b></div>`
+ }${big&&p.video?'':`<span class="play glass">${playI}</span>`}</div>`;
+const card=(p)=>`<button class="card" data-i="${P.indexOf(p)}">${media(p)}<div class="meta">${p.feature
+  ?`<div><strong>${p.t}</strong><span>${p.c}</span>${p.d?`<p>${p.d}</p>`:''}</div><span class="tag">Featured</span>`
+  :`<strong>${p.t}</strong><span>${p.c}</span>`}</div></button>`;
+
+const f=P.find(p=>p.feature);
+document.getElementById('s-feature').innerHTML=f?card(f):'';
+for(const k in S){
+ const list=P.filter(p=>p.cat===k&&!p.feature);
+ const el=document.getElementById('s-'+k);
+ el.innerHTML=list.length?`<div class="head"><h2>${S[k].h}</h2><p>${S[k].p} · ${list.length}</p></div><div class="grid">${list.map(card).join('')}</div>`:'';
+}
+
+/* Filter */
+const cats=[['all','All'],...Object.keys(S).map(k=>[k,S[k].h])];
+const fl=document.getElementById('filter');
+fl.innerHTML=cats.map(([k,n],i)=>`<button role="tab" data-c="${k}" class="${i?'':'on'}">${n}<span>${k==='all'?P.length:P.filter(p=>p.cat===k).length}</span></button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ fl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('section[data-cat]').forEach(s=>s.hidden=b.dataset.c!=='all'&&s.dataset.cat!==b.dataset.c);
+ const y=document.querySelector('.intro').getBoundingClientRect().bottom+scrollY-60;if(scrollY>y)scrollTo({top:y});
+});
+
+/* Groß ansehen */
+const lb=window.lb=document.getElementById('lb'),lbin=document.getElementById('lbin');
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const p=P[c.dataset.i];
+ if(p.url&&!p.video&&!p.src){open(p.url,'_blank','noopener');return}
+ lbin.innerHTML=`${media(p,1)}<div class="meta"><strong>${p.t}</strong><span>${p.c}</span>${p.d?`<p>${p.d}</p>`:''}${p.url?`<p><a href="${p.url}" target="_blank" rel="noopener">Watch original ↗</a></p>`:''}</div>`;
+ lb.showModal()});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbin)lb.close()});
+lb.addEventListener('close',()=>lbin.innerHTML='');
+}
+</script>
+</body>
+</html>
