@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liam Köhler · Portfolio</title>
-<meta name="claude:search" content="A portfolio page for a filmmaker and photographer: a featured film, then work sorted by client, each with landscape films, a row of vertical social reels and a row of photos, with filter tabs for films, social-first and photo and a contact block. Clean black on white design with frosted liquid glass buttons. Similar to a creative showreel or work gallery.">
+<meta name="claude:search" content="A portfolio page for a filmmaker and photographer: a featured film, then work grouped into categories (sport, automotive, lifestyle and events) with each client showing landscape films and a row of vertical social reels, a masonry grid of selected photos, filter tabs per category and a contact block. Clean black on white design with frosted liquid glass buttons. Similar to a creative showreel or work gallery.">
 <meta name="description" content="Selected work by Liam Köhler: films, social-first content and photography.">
 <meta property="og:title" content="Liam Köhler · Portfolio">
 <meta property="og:image" content="https://liamkoehler.de/portfolio/media/p/offset-aftermovie.jpg">
@@ -62,7 +62,6 @@ h1{font:800 clamp(42px,8vw,88px)/.93 "Inter Tight",sans-serif;letter-spacing:-.0
 .fmeta strong{font:800 clamp(22px,3.2vw,30px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em}
 .fmeta span{color:var(--mute);font-size:14px}
 
-.proj{padding:clamp(56px,8vw,96px) 0 0}
 .proj[hidden],.group[hidden]{display:none}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;flex-wrap:wrap}
 h2{font:800 clamp(28px,4.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0}
@@ -92,6 +91,20 @@ h2{font:800 clamp(28px,4.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.0
 .photos .ph-i:hover{transform:translateY(-3px)}
 .photos .ph-i img{height:100%;width:auto;display:block}
 
+.cat{padding-top:clamp(80px,11vw,140px)}
+.cat[hidden]{display:none}
+.chead{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline}
+.chead .num{font:500 13px/1 Inter,sans-serif;color:var(--mute)}
+.chead h2{font:800 clamp(44px,7.4vw,84px)/.95 "Inter Tight",sans-serif;letter-spacing:-.045em}
+.chead p{grid-column:2;margin:8px 0 0;color:var(--mute);font-size:16px}
+.cat .proj:first-of-type{padding-top:clamp(36px,5vw,56px)}
+.proj{padding:clamp(44px,6vw,72px) 0 0}
+h3{font:700 clamp(22px,3vw,30px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0}
+.masonry{columns:3;column-gap:14px;margin-top:clamp(28px,4vw,44px)}
+.masonry .ph-i{display:block;width:100%;margin:0 0 14px;break-inside:avoid;border-radius:16px;overflow:hidden;background:#eee;border:0;padding:0;cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.9,.25,1.1)}
+.masonry .ph-i:hover{transform:translateY(-3px)}
+.masonry img{width:100%;height:auto;display:block}
+@media(max-width:700px){.masonry{columns:2;column-gap:10px}.masonry .ph-i{margin-bottom:10px;border-radius:12px}.chead{grid-template-columns:1fr}.chead p{grid-column:1}}
 .cta{margin:clamp(70px,10vw,120px) 0 0;padding:clamp(28px,5vw,48px);border-radius:30px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta h3{font:800 clamp(28px,4.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0}
 .cta p{margin:8px 0 0;color:var(--mute)}
@@ -144,7 +157,7 @@ dialog::backdrop{background:rgba(250,250,250,.86);-webkit-backdrop-filter:blur(2
   <section class="intro">
     <div class="av glass"><img src="../img/portrait.jpg" alt="Liam Köhler"></div>
     <h1>Selected<br>work.</h1>
-    <p class="lead">Liam Köhler, filmmaker and photographer. Mostly social-first content for brands, events and athletes, plus films and bigger projects in the direction I’m heading.</p>
+    <p class="lead">Liam Köhler, filmmaker and photographer. Films and social-first content for sport, automotive and lifestyle brands.</p>
     <ul class="clients" id="clients"></ul>
   </section>
 
@@ -177,13 +190,16 @@ dialog::backdrop{background:rgba(250,250,250,.86);-webkit-backdrop-filter:blur(2
 <script>
 {
 /* ===== Inhalte =====
-   Jeder Eintrag ist ein Kunde/Projekt, in dieser Reihenfolge auf der Seite.
+   Jeder Eintrag ist ein Kunde/Projekt, in dieser Reihenfolge innerhalb seiner Kategorie.
    films: Querformat [datei, titel, breite, höhe, sekunden, notiz?]  -> media/v/<datei>.mp4 + media/p/<datei>.jpg
    reels: Hochkant, gleiches Format
-   photos: [datei, breite, höhe] -> media/f/<datei>.jpg (+ -s.jpg klein)
+   cat: sport | auto | life (Kategorie)
+   SEL: ausgewählte Fotos [datei, breite, höhe, kunde] -> media/f/<datei>.jpg (+ -s.jpg klein)
    FEATURE: großes Video ganz oben. */
-const D=[{"id":"offset","c":"Offset","s":"Creator trip & Berlin meet-up","films":[["offset-aftermovie","Aftermovie",1280,720,130,"4K"],["offset-hype-recap","Hype Recap",1280,720,26],["offset-where-have-you-been","Where Have You Been?",1280,720,16],["offset-berlin-meetup","Berlin Meet-up",1280,720,26],["offset-location","Location Teaser",900,720,15,"4:3"]],"reels":[["offset-arrival","Arrival",720,1280,7],["offset-day-1","Day 1 Recap",720,1280,24],["offset-catamaran","Catamaran Recap",720,1280,9]],"photos":[]},{"id":"dopamine","c":"Dopamine Games","s":"Sports event","films":[["dopamine-games","Event Film",1280,720,81]],"reels":[],"photos":[]},{"id":"bricks","c":"Bricks","s":"Cycling & running community, Berlin","films":[["bricks-trailer","Trailer",1280,720,22]],"reels":[["bricks-teaser","Teaser",720,1280,50]],"photos":[["bricks-1",1800,1200],["bricks-2",1800,1444],["bricks-3",1800,1200],["bricks-4",1200,1800],["bricks-5",1800,1200],["bricks-6",1200,1800],["bricks-7",1200,1800],["bricks-8",1800,1200]]},{"id":"reboots","c":"Reboots","s":"Recovery boots · athlete series","films":[["reboots-trail-run","Trail Run, Andorra",1280,720,21]],"reels":[["reboots-andorra-1","Andorra: Comeback",720,1280,60],["reboots-andorra-2","Andorra: Mindset",720,1280,58],["reboots-andorra-3","Andorra: Trail Run",720,1280,20],["reboots-andorra-4","Andorra: Behind the Scenes",720,1280,28],["reboots-meet-anna","Meet Anna",720,1280,83],["reboots-day-in-my-life","Day in My Life",720,1280,64],["reboots-real-talk","Real Talk",720,1280,62],["reboots-bts","BTS Reel",720,1280,40],["reboots-viktoria","Reboots × Viktoria",720,1280,24]],"photos":[["rebootsandor-1",1200,1800],["rebootsandor-2",1200,1800],["rebootsandor-3",1200,1800],["rebootsandor-4",1800,1200],["rebootsandor-5",1200,1800],["rebootsandor-6",1800,1200],["rebootsandor-7",1200,1800],["rebootsandor-8",1800,1200],["rebootsanna-1",1200,1800],["rebootsanna-2",1200,1800],["rebootsanna-3",1200,1800],["rebootsanna-4",1800,1200],["rebootsanna-5",1200,1800],["rebootsanna-6",1200,1800],["rebootsanna-7",1200,1800],["rebootsanna-8",1200,1800]]},{"id":"ducati","c":"Ducati","s":"× Highsnobiety & Night Ride with RAMP","films":[],"reels":[["ducati-recap","Highsnobiety Recap",720,1280,53],["ducati-daniel","Daniel",720,1280,17],["ducati-nadine","Nadine",720,1280,15],["ducati-night-ride","Night Ride with RAMP",720,1280,37],["ducati-diavel","XDiavel V4",720,1280,19],["ducati-streetfighter","Streetfighter V2",720,1280,18]],"photos":[["ducatixhighs-1",1200,1800],["ducatixhighs-2",1800,1200],["ducatixhighs-3",1800,1200],["ducatixhighs-4",1200,1800],["ducatixhighs-5",1200,1800],["ducatixhighs-6",1800,1200],["ducatixhighs-7",1800,1200],["ducatixhighs-8",1200,1800]]},{"id":"bmw","c":"RAMP × BMW","s":"Social series","films":[],"reels":[["bmw-milan","Milan",720,1280,74],["bmw-hanna","Hanna Schönwald",720,1280,92],["bmw-noah-becker","Noah Becker",720,1280,78],["bmw-nxn","NXN DJ Set",720,1280,83]],"photos":[["nxnxramp-1",1800,1200],["nxnxramp-2",1200,1800],["nxnxramp-3",1200,1800],["nxnxramp-4",1800,1200],["nxnxramp-5",1200,1800],["nxnxramp-6",1800,1200]]},{"id":"lamborghini","c":"Dörr × Lamborghini","s":"Roadshow, with Aston Martin","films":[],"reels":[["lamborghini-roadshow","Roadshow",720,1280,69]],"photos":[["adac-1",1200,1800],["adac-2",1800,1200],["adac-3",1200,1800],["adac-4",1200,1800],["adac-5",1800,1200],["adac-6",1200,1800],["adac-7",1200,1800],["adac-8",1200,1800]]},{"id":"athx","c":"ATHX Games","s":"Fitness competition","films":[],"reels":[["athx-recap","Recap",720,1280,133],["athx-jump-crank","Jump Crank",720,1280,43],["athx-frontline","Frontline Recap",720,1280,37]],"photos":[]},{"id":"pacerace","c":"Pace Race Hamburg","s":"Running event","films":[["pacerace-recap","Race Recap",1280,720,81]],"reels":[],"photos":[["paceracehamb-1",1200,1800],["pacebw-1",1200,1800],["paceracehamb-2",1200,1800],["pacebw-2",1200,1800],["paceracehamb-3",1200,1800],["pacebw-3",1200,1800],["paceracehamb-4",1200,1800],["pacebw-4",1200,1800],["paceracehamb-5",1200,1800],["paceracehamb-6",1200,1800],["paceracehamb-7",1200,1800],["paceracehamb-8",1800,1200]]},{"id":"braun","c":"Braun × Arda","s":"Creator collab","films":[],"reels":[["braun-arda","Braun × Arda",720,1280,48]],"photos":[]},{"id":"essie","c":"essie","s":"Riviera Rush","films":[["essie-portofino","Portofino",960,720,36,"4:3"]],"reels":[["essie-recap","Recap",720,1280,46],["essie-day-1","Day 1",720,1280,39],["essie-day-2","Day 2",720,1280,42]],"photos":[]},{"id":"bentley","c":"Bentley × OMR 2026","s":"Event recap","films":[["bentley-omr","Event Recap",1280,720,61]],"reels":[],"photos":[]},{"id":"sony","c":"Sony Cinema Line","s":"Launch at the Offset meet-up, Berlin","films":[["sony-cinema-line","Gear Film",1280,720,21]],"reels":[],"photos":[["offsetberlin-1",1200,1800],["offsetberlin-2",1200,1800],["offsetberlin-3",1200,1800],["offsetberlin-4",1200,1800],["offsetberlin-5",1200,1800],["offsetberlin-6",1200,1800],["offsetberlin-7",1200,1800],["offsetberlin-8",1200,1800]]},{"id":"conceptp","c":"Concept P","s":"Hairdressers","films":[["conceptp-hero","Hero Film",1280,720,59]],"reels":[["conceptp-reel","Reel",720,1280,13]],"photos":[["conceptp-1",1200,1800],["conceptp-2",1200,1800],["conceptp-3",1200,1800],["conceptp-4",1800,1200],["conceptp-5",1800,1200],["conceptp-6",1200,1800],["conceptp-7",1200,1800],["conceptp-8",1200,1800]]},{"id":"rampstyle","c":"rampstyle","s":"Just for the Plot","films":[],"reels":[["rampstyle-plot","Just for the Plot",720,1280,68]],"photos":[]},{"id":"zellerfeld","c":"Zellerfeld","s":"ComplexCon, Las Vegas","films":[],"reels":[["zellerfeld-complexcon","ComplexCon Recap",720,1280,23],["zellerfeld-nike","Nike Edit",720,1280,14]],"photos":[]},{"id":"newkee","c":"NewKee","s":"Mallorca · product content","films":[],"reels":[["newkee-1","All Products",720,1280,14],["newkee-2","Mallorca Reel",720,1280,23],["newkee-3","Bundle",720,1280,14],["newkee-4","Sun Spray",720,1280,9],["newkee-5","Face Sunscreen",720,1280,12],["newkee-6","Daily Sunscreen",720,1280,15],["newkee-7","Lip Balm",720,1280,14],["newkee-8","Body Lotion",720,1280,10],["newkee-9","Mallorca Reel II",720,1280,13],["newkee-10","How to: Face Sunscreen",720,1280,11],["newkee-11","How to: Daily Sunscreen",720,1280,12],["newkee-12","How to: Sun Spray",720,1280,10],["newkee-13","How to: Lip Balm",720,1280,12],["newkee-14","How to: Body Lotion",720,1280,10],["newkee-15","How to: Daily Sunscreen II",720,1280,9],["newkee-16","How to: Face Sunscreen II",720,1280,9]],"photos":[]},{"id":"drsmusy","c":"Dr. Smusy","s":"Store opening, Berlin","films":[],"reels":[["drsmusy-opening","Store Opening",720,1280,31],["drsmusy-location","Location",720,1280,19],["drsmusy-store","The Store",720,1280,16],["drsmusy-uber","Uber Eats × Dr. Smusy",720,1280,15]],"photos":[["drsmusystore-1",1200,1800],["drsmusystore-2",1800,1200],["drsmusystore-3",1800,1200],["drsmusystore-4",1800,1200],["drsmusystore-5",1200,1800],["drsmusystore-6",1200,1800]]},{"id":"seat","c":"Seat","s":"Product details","films":[],"reels":[["seat-details","Detail Shots",720,1280,29]],"photos":[]},{"id":"akkurat","c":"Akkurat Café","s":"Coffee, Berlin","films":[],"reels":[["akkurat-vibe-1","Vibe Reel",720,1280,11],["akkurat-vibe-2","Vibe Reel II",720,1280,12]],"photos":[["akkuratcafe-1",1200,1800],["akkuratcafe-2",1800,1200],["akkuratcafe-3",1200,1800],["akkuratcafe-4",1800,1200],["akkuratcafe-5",1200,1800],["akkuratcafe-6",1200,1800],["akkuratcafe-7",1200,1800],["akkuratcafe-8",1800,1200]]},{"id":"mini","c":"MINI","s":"Goodwood Festival of Speed","films":[],"reels":[],"photos":[["minigoodwood-1",1800,1200],["minigoodwood-2",1800,1200],["minigoodwood-3",1800,1200],["minigoodwood-4",1200,1800],["minigoodwood-5",1200,1800],["minigoodwood-6",1200,1800],["minigoodwood-7",1200,1800],["minigoodwood-8",1800,1200]]},{"id":"mcfit","c":"McFit","s":"Berlin","films":[],"reels":[],"photos":[["mcfitberlin-1",1200,1800],["mcfitberlin-2",1200,1800],["mcfitberlin-3",1200,1800],["mcfitberlin-4",1200,1800],["mcfitberlin-5",1200,1800],["mcfitberlin-6",1200,1800],["mcfitberlin-7",1200,1800],["mcfitberlin-8",1200,1800]]},{"id":"superman","c":"McFit × Superman","s":"Behind the scenes","films":[],"reels":[],"photos":[["mcfitxsuperm-1",1200,1800],["mcfitxsuperm-2",1200,1800],["mcfitxsuperm-3",1200,1800],["mcfitxsuperm-4",1200,1800],["mcfitxsuperm-5",1200,1800],["mcfitxsuperm-6",1200,1800]]}];
-const FEATURE='offset-aftermovie';
+const D=[{"id":"reboots","c":"Reboots","s":"Recovery boots · athlete series","films":[["reboots-trail-run","Trail Run, Andorra",1280,720,21]],"reels":[["reboots-andorra-1","Andorra: Comeback",720,1280,60],["reboots-andorra-2","Andorra: Mindset",720,1280,58],["reboots-andorra-3","Andorra: Trail Run",720,1280,20],["reboots-andorra-4","Andorra: Behind the Scenes",720,1280,28],["reboots-meet-anna","Meet Anna",720,1280,83],["reboots-day-in-my-life","Day in My Life",720,1280,64],["reboots-real-talk","Real Talk",720,1280,62],["reboots-bts","BTS Reel",720,1280,40],["reboots-viktoria","Reboots × Viktoria",720,1280,24]],"cat":"sport"},{"id":"bikeahead","c":"BikeAhead","s":"Brand film, Frankfurt","films":[["bikeahead","Brand Film",1280,720,63]],"reels":[],"cat":"sport"},{"id":"dopamine","c":"Dopamine Games","s":"Sports event","films":[["dopamine-games","Event Film",1280,720,81]],"reels":[],"cat":"sport"},{"id":"bricks","c":"Bricks","s":"Cycling & running community, Berlin","films":[["bricks-trailer","Trailer",1280,720,22]],"reels":[["bricks-teaser","Teaser",720,1280,50]],"cat":"sport"},{"id":"athx","c":"ATHX Games","s":"Fitness competition","films":[],"reels":[["athx-recap","Recap",720,1280,133],["athx-jump-crank","Jump Crank",720,1280,43],["athx-frontline","Frontline Recap",720,1280,37]],"cat":"sport"},{"id":"pacerace","c":"Pace Race Hamburg","s":"Running event","films":[["pacerace-recap","Race Recap",1280,720,81]],"reels":[],"cat":"sport"},{"id":"braun","c":"Braun × Arda","s":"Creator collab","films":[],"reels":[["braun-arda","Braun × Arda",720,1280,48]],"cat":"sport"},{"id":"porschedesign","c":"Porsche Design","s":"Oasis · Christmas campaign","films":[["porsche-design-oasis","Oasis",1280,720,59,"Director's cut"]],"reels":[],"cat":"auto"},{"id":"ducati","c":"Ducati","s":"× Highsnobiety & Night Ride with RAMP","films":[],"reels":[["ducati-recap","Highsnobiety Recap",720,1280,53],["ducati-daniel","Daniel",720,1280,17],["ducati-nadine","Nadine",720,1280,15],["ducati-night-ride","Night Ride with RAMP",720,1280,37],["ducati-diavel","XDiavel V4",720,1280,19],["ducati-streetfighter","Streetfighter V2",720,1280,18]],"cat":"auto"},{"id":"bmw","c":"RAMP × BMW","s":"Social series","films":[],"reels":[["bmw-milan","Milan",720,1280,74],["bmw-hanna","Hanna Schönwald",720,1280,92],["bmw-noah-becker","Noah Becker",720,1280,78],["bmw-nxn","NXN DJ Set",720,1280,83]],"cat":"auto"},{"id":"lamborghini","c":"Dörr × Lamborghini","s":"Roadshow, with Aston Martin","films":[],"reels":[["lamborghini-roadshow","Roadshow",720,1280,69]],"cat":"auto"},{"id":"bentley","c":"Bentley × OMR 2026","s":"Event recap","films":[["bentley-omr","Event Recap",1280,720,61]],"reels":[],"cat":"auto"},{"id":"rampstyle","c":"rampstyle","s":"Just for the Plot","films":[],"reels":[["rampstyle-plot","Just for the Plot",720,1280,68]],"cat":"auto"},{"id":"seat","c":"Seat","s":"Product details","films":[],"reels":[["seat-details","Detail Shots",720,1280,29]],"cat":"auto"},{"id":"offset","c":"Offset","s":"Creator trip & Berlin meet-up","films":[["offset-aftermovie","Aftermovie",1280,720,130,"4K"],["offset-hype-recap","Hype Recap",1280,720,26],["offset-where-have-you-been","Where Have You Been?",1280,720,16],["offset-berlin-meetup","Berlin Meet-up",1280,720,26],["offset-location","Location Teaser",900,720,15,"4:3"]],"reels":[["offset-arrival","Arrival",720,1280,7],["offset-day-1","Day 1 Recap",720,1280,24],["offset-catamaran","Catamaran Recap",720,1280,9]],"cat":"life"},{"id":"essie","c":"essie","s":"Riviera Rush","films":[["essie-portofino","Portofino",960,720,36,"4:3"]],"reels":[["essie-recap","Recap",720,1280,46],["essie-day-1","Day 1",720,1280,39],["essie-day-2","Day 2",720,1280,42]],"cat":"life"},{"id":"sony","c":"Sony Cinema Line","s":"Launch at the Offset meet-up, Berlin","films":[["sony-cinema-line","Gear Film",1280,720,21]],"reels":[],"cat":"life"},{"id":"conceptp","c":"Concept P","s":"Hairdressers","films":[["conceptp-hero","Hero Film",1280,720,59]],"reels":[["conceptp-reel","Reel",720,1280,13]],"cat":"life"},{"id":"zellerfeld","c":"Zellerfeld","s":"ComplexCon, Las Vegas","films":[],"reels":[["zellerfeld-complexcon","ComplexCon Recap",720,1280,23],["zellerfeld-nike","Nike Edit",720,1280,14]],"cat":"life"},{"id":"newkee","c":"NewKee","s":"Mallorca · product content","films":[],"reels":[["newkee-1","All Products",720,1280,14],["newkee-2","Mallorca Reel",720,1280,23],["newkee-3","Bundle",720,1280,14],["newkee-4","Sun Spray",720,1280,9],["newkee-5","Face Sunscreen",720,1280,12],["newkee-6","Daily Sunscreen",720,1280,15],["newkee-7","Lip Balm",720,1280,14],["newkee-8","Body Lotion",720,1280,10],["newkee-9","Mallorca Reel II",720,1280,13],["newkee-10","How to: Face Sunscreen",720,1280,11],["newkee-11","How to: Daily Sunscreen",720,1280,12],["newkee-12","How to: Sun Spray",720,1280,10],["newkee-13","How to: Lip Balm",720,1280,12],["newkee-14","How to: Body Lotion",720,1280,10],["newkee-15","How to: Daily Sunscreen II",720,1280,9],["newkee-16","How to: Face Sunscreen II",720,1280,9]],"cat":"life"},{"id":"drsmusy","c":"Dr. Smusy","s":"Store opening, Berlin","films":[],"reels":[["drsmusy-opening","Store Opening",720,1280,31],["drsmusy-location","Location",720,1280,19],["drsmusy-store","The Store",720,1280,16],["drsmusy-uber","Uber Eats × Dr. Smusy",720,1280,15]],"cat":"life"},{"id":"akkurat","c":"Akkurat Café","s":"Coffee, Berlin","films":[],"reels":[["akkurat-vibe-1","Vibe Reel",720,1280,11],["akkurat-vibe-2","Vibe Reel II",720,1280,12]],"cat":"life"}];
+const SEL=[["porsche-10",1800,2700,"Porsche Design"],["rebootsandor-2",1200,1800,"Reboots"],["adac-1",1200,1800,"Dörr × Lamborghini"],["pacebw-4",1200,1800,"Pace Race Hamburg"],["porsche-17",1800,2700,"Porsche Design"],["bricks-2",1800,1444,"Bricks"],["rebootsandor-6",1800,1200,"Reboots"],["ducatixhighs-3",1800,1200,"Ducati"],["porsche-2",1800,1200,"Porsche Design"],["paceracehamb-1",1200,1800,"Pace Race Hamburg"],["minigoodwood-1",1800,1200,"MINI"],["rebootsanna-2",1200,1800,"Reboots"],["porsche-18",1800,2700,"Porsche Design"],["adac-7",1200,1800,"Dörr × Lamborghini"],["bricks-1",1800,1200,"Bricks"],["mcfitberlin-1",1200,1800,"McFit"],["porsche-11",1800,1200,"Porsche Design"],["rebootsandor-1",1200,1800,"Reboots"],["ducatixhighs-1",1200,1800,"Ducati"],["paceracehamb-3",1200,1800,"Pace Race Hamburg"],["porsche-13",1800,2700,"Porsche Design"],["nxnxramp-3",1200,1800,"RAMP × BMW"],["minigoodwood-6",1200,1800,"MINI"],["rebootsanna-5",1200,1800,"Reboots"],["porsche-14",1800,2700,"Porsche Design"],["adac-6",1200,1800,"Dörr × Lamborghini"],["offsetberlin-2",1200,1800,"Sony Cinema Line"],["mcfitxsuperm-3",1200,1800,"McFit × Superman"],["porsche-3",1800,1200,"Porsche Design"],["conceptp-3",1200,1800,"Concept P"],["akkuratcafe-1",1200,1800,"Akkurat Café"],["porsche-22",1800,2700,"Porsche Design"]];
+const FEATURE='porsche-design-oasis';
+const CATS=[['sport','Sport','Athletes, races and the brands around them.'],['auto','Automotive','Cars, bikes and the people who drive them.'],['life','Lifestyle & Events','Launches, trips, openings and brand content.']];
 
 const playI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const arrL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>',arrR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
@@ -195,39 +211,45 @@ D.forEach(p=>p.films=p.films.filter(v=>v[0]!==FEATURE));
 const vid=(v,cls='')=>`<button class="media${cls}" data-v="${v[0]}" aria-label="Play ${esc(v[1])}"><img src="media/p/${v[0]}.jpg" alt="" loading="lazy"><span class="play glass">${playI}</span><span class="dur">${t(v[4])}</span></button>`;
 
 /* Kopf: Kundenliste + Feature */
-document.getElementById('clients').innerHTML=D.map(p=>`<li><a href="#${p.id}">${esc(p.c)}</a></li>`).join('');
+const onlyPhoto=[...new Set(SEL.map(f=>f[3]))].filter(c=>!D.some(p=>p.c===c));
+document.getElementById('clients').innerHTML=D.map(p=>`<li><a href="#${p.id}">${esc(p.c)}</a></li>`).join('')+onlyPhoto.map(c=>`<li><a href="#photos">${esc(c)}</a></li>`).join('');
 const fv=V[FEATURE];
 document.getElementById('feature').innerHTML=fv?`${vid(fv.v)}<div class="fmeta"><strong>${esc(fv.p.c)} – ${esc(fv.v[1])}</strong><span>Featured film</span></div>`:'';
 
-/* Projekte */
-const count=p=>[p.films.length&&`${p.films.length} ${p.films.length>1?'Films':'Film'}`,p.reels.length&&`${p.reels.length} ${p.reels.length>1?'Reels':'Reel'}`,p.photos.length&&`${p.photos.length} Photos`].filter(Boolean);
-const small=p=>!p.films.length&&!p.photos.length&&p.reels.length<=2;
-const BIG=D.filter(p=>!small(p)),SMALL=D.filter(small);
-document.getElementById('projects').innerHTML=BIG.map(p=>`
-<section class="proj" id="${p.id}" data-k="${[p.films.length&&'film',p.reels.length&&'social',p.photos.length&&'photo'].filter(Boolean).join(' ')}">
-  <div class="ph"><div><h2>${esc(p.c)}</h2><p>${esc(p.s)}</p></div><div class="tags">${p.reels.length&&!p.films.length?'<span class="tag dark">Social-first</span>':''}${count(p).map(c=>`<span class="tag">${c}</span>`).join('')}</div></div>
-  ${p.films.length?`<div class="group films" data-g="film">${p.films.map(v=>`<div class="item">${vid(v)}<div class="cap"><b>${esc(v[1])}</b><span>${v[5]?esc(v[5]):'16:9'}</span></div></div>`).join('')}</div>`:''}
-  ${p.reels.length?`<div class="group reels" data-g="social"><div class="lab"><span>Social-first · 9:16</span>${p.reels.length>4?`<span class="arr"><button class="glass" data-s="-1" aria-label="Scroll left">${arrL}</button><button class="glass" data-s="1" aria-label="Scroll right">${arrR}</button></span>`:''}</div><div class="row">${p.reels.map(v=>`<div class="item">${vid(v)}<div class="cap"><b>${esc(v[1])}</b></div></div>`).join('')}</div></div>`:''}
-  ${p.photos.length?`<div class="group photos" data-g="photo"><div class="lab"><span>Photography</span><span class="arr"><button class="glass" data-s="-1" aria-label="Scroll left">${arrL}</button><button class="glass" data-s="1" aria-label="Scroll right">${arrR}</button></span></div><div class="row">${p.photos.map((f,i)=>`<button class="ph-i" data-p="${p.id}" data-i="${i}" style="aspect-ratio:${f[1]}/${f[2]}" aria-label="Open photo"><img src="media/f/${f[0]}-s.jpg" alt="${esc(p.c)}" loading="lazy" width="${f[1]}" height="${f[2]}"></button>`).join('')}</div></div>`:''}
-</section>`).join('')+(SMALL.length?`
-<section class="proj" id="more" data-k="social">
-  <div class="ph"><div><h2>More social-first</h2><p>Single pieces for brands and creators</p></div><div class="tags"><span class="tag dark">Social-first</span><span class="tag">${SMALL.reduce((a,p)=>a+p.reels.length,0)} Reels</span></div></div>
-  <div class="group reels" data-g="social"><div class="lab"><span>9:16</span></div><div class="row">${SMALL.map(p=>p.reels.map(v=>`<div class="item" id="${p.id}">${vid(v)}<div class="cap"><b>${esc(p.c)}<br><span style="color:var(--mute);font-weight:400">${esc(v[1]===p.c?p.s:v[1])}</span></b></div></div>`).join('')).join('')}</div></div>
-</section>`:'');
+/* Kategorien -> Kunden */
+const count=p=>[p.films.length&&`${p.films.length} ${p.films.length>1?'Films':'Film'}`,p.reels.length&&`${p.reels.length} ${p.reels.length>1?'Reels':'Reel'}`].filter(Boolean);
+const proj=p=>`
+<section class="proj" id="${p.id}">
+  <div class="ph"><div><h3>${esc(p.c)}</h3><p>${esc(p.s)}</p></div><div class="tags">${count(p).map(c=>`<span class="tag">${c}</span>`).join('')}</div></div>
+  ${p.films.length?`<div class="group films">${p.films.map(v=>`<div class="item">${vid(v)}<div class="cap"><b>${esc(v[1])}</b><span>${v[5]?esc(v[5]):'16:9'}</span></div></div>`).join('')}</div>`:''}
+  ${p.reels.length?`<div class="group reels"><div class="lab"><span>Social-first · 9:16</span>${p.reels.length>4?`<span class="arr"><button class="glass" data-s="-1" aria-label="Scroll left">${arrL}</button><button class="glass" data-s="1" aria-label="Scroll right">${arrR}</button></span>`:''}</div><div class="row">${p.reels.map(v=>`<div class="item">${vid(v)}<div class="cap"><b>${esc(v[1])}</b></div></div>`).join('')}</div></div>`:''}
+</section>`;
+const small=p=>!p.films.length&&p.reels.length<=2;
+document.getElementById('projects').innerHTML=CATS.map(([k,n,d],i)=>{
+ const L=D.filter(p=>p.cat===k),SM=L.filter(small),BIG=SM.length>1?L.filter(p=>!small(p)):L;
+ return `<div class="cat" id="cat-${k}" data-c="${k}">
+  <div class="chead"><span class="num">0${i+1}</span><h2>${n}</h2><p>${d}</p></div>
+  ${BIG.map(proj).join('')}
+  ${SM.length>1?`<section class="proj" id="more-${k}"><div class="ph"><div><h3>More ${n.toLowerCase()}</h3><p>Single pieces</p></div><div class="tags"><span class="tag">${SM.reduce((a,p)=>a+p.reels.length,0)} Reels</span></div></div>
+   <div class="group reels"><div class="row">${SM.map(p=>p.reels.map(v=>`<div class="item" id="${p.id}">${vid(v)}<div class="cap"><b>${esc(p.c)}<br><span style="color:var(--mute);font-weight:400">${esc(v[1]===p.c?p.s:v[1])}</span></b></div></div>`).join('')).join('')}</div></div></section>`:''}
+ </div>`}).join('')+`
+<div class="cat" id="photos" data-c="photo">
+  <div class="chead"><span class="num">0${CATS.length+1}</span><h2>Selected photos</h2><p>Stills from shoots across all categories.</p></div>
+  <div class="masonry">${SEL.map((f,i)=>`<button class="ph-i" data-i="${i}" aria-label="Open photo: ${esc(f[3])}"><img src="media/f/${f[0]}-s.jpg" alt="${esc(f[3])}" loading="lazy" width="${f[1]}" height="${f[2]}"></button>`).join('')}</div>
+</div>`;
 
 /* Filter */
-const tot={all:D.length,film:D.reduce((a,p)=>a+p.films.length,0),social:D.reduce((a,p)=>a+p.reels.length,0),photo:D.reduce((a,p)=>a+p.photos.length,0)};
-const F=[['all','All',D.length],['film','Films',tot.film],['social','Social-first',tot.social],['photo','Photo',tot.photo]];
+const F=[['all','All',D.length],...CATS.map(([k,n])=>[k,n,D.filter(p=>p.cat===k).length]),['photo','Photos',SEL.length]];
 const fl=document.getElementById('filter');
 fl.innerHTML=F.map(([k,n,c],i)=>`<button role="tab" data-f="${k}" class="${i?'':'on'}" aria-selected="${!i}">${n}<span>${c}</span></button>`).join('');
 const setF=k=>{
  fl.querySelectorAll('button').forEach(b=>{const on=b.dataset.f===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
- document.getElementById('feature').hidden=!(k==='all'||k==='film');
- document.querySelectorAll('.proj').forEach(s=>{s.hidden=k!=='all'&&!s.dataset.k.includes(k);s.querySelectorAll('.group').forEach(g=>g.hidden=k!=='all'&&g.dataset.g!==k)});
- try{sessionStorage.setItem('pf-filter',k)}catch(e){}
+ document.getElementById('feature').hidden=!(k==='all'||k===fv?.p.cat);
+ document.querySelectorAll('.cat').forEach(s=>s.hidden=k!=='all'&&s.dataset.c!==k);
+ try{sessionStorage.setItem('pf-filter2',k)}catch(e){}
 };
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setF(b.dataset.f);const y=fl.getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo({top:y})});
-try{const k=sessionStorage.getItem('pf-filter');if(k&&k!=='all')setF(k)}catch(e){}
+try{const k=sessionStorage.getItem('pf-filter2');if(k&&k!=='all'&&F.some(f=>f[0]===k))setF(k)}catch(e){}
 
 /* Pfeile in Reihen */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const r=b.closest('.group').querySelector('.row');r.scrollBy({left:b.dataset.s*r.clientWidth*.8,behavior:'smooth'})});
@@ -240,13 +262,13 @@ document.addEventListener('pointerout',e=>{const m=e.target.closest('.media');if
 /* Großansicht */
 const lb=document.getElementById('lb'),lbin=document.getElementById('lbin'),bp=document.getElementById('lbp'),bn=document.getElementById('lbn');
 let G=null;
-const showP=()=>{const p=D.find(x=>x.id===G.p),f=p.photos[G.i];lbin.innerHTML=`<img src="media/f/${f[0]}.jpg" alt="${esc(p.c)}"><div class="cap"><b>${esc(p.c)}</b><span>${G.i+1} / ${p.photos.length}</span></div>`;bp.hidden=bn.hidden=p.photos.length<2};
+const showP=()=>{const f=SEL[G.i];lbin.innerHTML=`<img src="media/f/${f[0]}.jpg" alt="${esc(f[3])}"><div class="cap"><b>${esc(f[3])}</b><span>${G.i+1} / ${SEL.length}</span></div>`;bp.hidden=bn.hidden=false};
 const openV=id=>{const {v,p}=V[id];G=null;bp.hidden=bn.hidden=true;lbin.innerHTML=`<video src="media/v/${id}.mp4" poster="media/p/${id}.jpg" controls autoplay playsinline></video><div class="cap"><b>${esc(p.c)} – ${esc(v[1])}</b></div>`;lb.showModal()};
 document.addEventListener('click',e=>{
  const m=e.target.closest('.media');if(m){openV(m.dataset.v);return}
- const ph=e.target.closest('.ph-i');if(ph){G={p:ph.dataset.p,i:+ph.dataset.i};showP();lb.showModal()}
+ const ph=e.target.closest('.ph-i');if(ph){G={i:+ph.dataset.i};showP();lb.showModal()}
 });
-const step=d=>{if(!G)return;const n=D.find(x=>x.id===G.p).photos.length;G.i=(G.i+d+n)%n;showP()};
+const step=d=>{if(!G)return;const n=SEL.length;G.i=(G.i+d+n)%n;showP()};
 bp.onclick=()=>step(-1);bn.onclick=()=>step(1);
 document.getElementById('lbx').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbin)lb.close()});
