@@ -45,7 +45,7 @@ nav .soon .ic{background:#e9e9e9;color:#a5a5a5}
 .strip div{display:flex;width:max-content;animation:slide 90s linear infinite}
 .strip img{height:clamp(64px,12vw,96px);opacity:.9;width:auto;display:block}
 @keyframes slide{to{transform:translateX(-50%)}}
-footer{max-width:480px;margin:0 auto;padding:40px 20px 40px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--mute)}
+footer{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:40px 20px 40px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--mute)}
 footer img{width:22px}
 .banner{display:none;position:absolute;inset:0 0 auto;height:clamp(300px,52vh,480px);background:url(img/color.jpg) 50% 12%/cover;z-index:0}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.7) 75%,#fff 100%)}
@@ -108,17 +108,17 @@ const I={
  tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.7 3.8 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.4A5.7 5.7 0 1 1 11 9.6v3.2a2.6 2.6 0 1 0 2.4 2.6V3h3.1z"/></svg>',
  yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12c0 1.3.1 2.6.4 3.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.2V8.8l5.2 3.2-5.2 3.2z"/></svg>',
  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
- pf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
+ pf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m14.3 8 5.4 9.4M9.7 8h10.8M7.4 12l5.4-9.4M9.7 16 4.3 6.6M14.3 16H3.5M16.6 12l-5.4 9.4"/></svg>',
  lut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12 4.5 7M12 12l7.5-5"/></svg>'
 };
 /* Links hier pflegen. soon:1 = ausgegraut mit "Coming soon" */
 const L=[
  {i:'ig',t:'Instagram',s:'@liamkoehlr',u:'https://www.instagram.com/liamkoehlr/'},
  {i:'tt',t:'TikTok',s:'@liamkoehlr',u:'https://www.tiktok.com/@liamkoehlr',ap:'com.zhiliaoapp.musically'},
- {i:'yt',t:'YouTube',s:'Vlogs starting 2027',u:'https://www.youtube.com/@liamkoehlr',ap:'com.google.android.youtube',ios:'vnd.youtube://www.youtube.com/@liamkoehlr',soon:1},
  {i:'mail',t:'Inquiries',s:'kontakt@liamkoehler.de',u:'mailto:kontakt@liamkoehler.de'},
- {i:'lut',t:'LUTs & Powergrades',s:'Get my looks',soon:1},
- {i:'pf',t:'Portfolio',s:'Selected work',u:'portfolio/',self:1}
+ {i:'pf',t:'Portfolio',s:'Selected work',u:'portfolio/',self:1},
+ {i:'yt',t:'YouTube',s:'Vlogs starting 2027',u:'https://www.youtube.com/@liamkoehlr',ap:'com.google.android.youtube',ios:'vnd.youtube://www.youtube.com/@liamkoehlr',soon:1},
+ {i:'lut',t:'LUTs & Powergrades',s:'Get my looks',soon:1}
 ];
 const ar0='<svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ar='<svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>';
