@@ -120,6 +120,7 @@ dialog::backdrop{background:rgba(250,250,250,.86);-webkit-backdrop-filter:blur(2
 .lb{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 16px 24px}
 .lb video,.lb img{display:block;max-width:min(100%,1400px);max-height:calc(100% - 50px);border-radius:16px;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
 .lb img{background:none}
+.lb iframe.vimeo{display:block;border:0;border-radius:16px;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
 .lb .cap{justify-content:center;gap:10px;padding:0}
 .x,.nav{position:fixed;width:46px;height:46px;border-radius:999px;cursor:pointer;display:grid;place-items:center;font-size:24px;line-height:1}
 .x{top:14px;right:14px}
@@ -275,11 +276,13 @@ const fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-mot
 document.addEventListener('pointerover',e=>{if(!fine.matches)return;const m=e.target.closest('.media');if(!m||m.classList.contains('playing'))return;let v=m.querySelector('video');if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.src=`media/v/${m.dataset.v}.mp4#t=3`;m.querySelector('img').after(v);v.addEventListener('playing',()=>m.classList.add('playing'))}v.play().catch(()=>{})});
 document.addEventListener('pointerout',e=>{const m=e.target.closest('.media');if(!m||m.contains(e.relatedTarget))return;const v=m.querySelector('video');if(v){v.pause();m.classList.remove('playing')}});
 
+/* Großansicht. Große Filme laufen in voller Qualität über Vimeo, die lokale Datei dient nur als Hover-Vorschau. */
+const VIMEO={"bricks-trailer":1257582760,"essie-portofino":1257582462,"porsche-design-oasis":1257582460,"bikeahead":1257582463,"bentley-omr":1257582951,"offset-aftermovie":1257582753,"reboots-trail-run":1257581537,"pacerace-recap":1257582461,"conceptp-hero":1257582907,"sony-cinema-line":1257588410,"dopamine-games":1257588469};
 /* Großansicht */
 const lb=document.getElementById('lb'),lbin=document.getElementById('lbin'),bp=document.getElementById('lbp'),bn=document.getElementById('lbn');
 let G=null;
 const showP=()=>{const f=SEL[G.i];lbin.innerHTML=`<img src="media/f/${f[0]}.jpg" alt="${esc(f[3]||'Photo by Liam Köhler')}"><div class="cap">${f[3]?`<b>${esc(f[3])}</b>`:''}<span>${G.i+1} / ${SEL.length}</span></div>`;bp.hidden=bn.hidden=false};
-const openV=id=>{const {v,p}=V[id];G=null;bp.hidden=bn.hidden=true;lbin.innerHTML=`<video src="media/v/${id}.mp4" poster="media/p/${id}.jpg" controls autoplay playsinline></video><div class="cap"><b>${esc(p.c)} – ${esc(v[1])}</b></div>`;lb.showModal()};
+const openV=id=>{const {v,p}=V[id];G=null;bp.hidden=bn.hidden=true;lbin.innerHTML=(VIMEO[id]?`<iframe class="vimeo" src="https://player.vimeo.com/video/${VIMEO[id]}?autoplay=1&title=0&byline=0&portrait=0&dnt=1" style="aspect-ratio:${v[2]}/${v[3]};width:min(100%,1400px,calc((100vh - 170px)*${v[2]}/${v[3]}))" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(v[1])}"></iframe>`:`<video src="media/v/${id}.mp4" poster="media/p/${id}.jpg" controls autoplay playsinline></video>`)+`<div class="cap"><b>${esc(p.c)} – ${esc(v[1])}</b></div>`;lb.showModal()};
 document.addEventListener('click',e=>{
  const m=e.target.closest('.media');if(m){openV(m.dataset.v);return}
  const ph=e.target.closest('.ph-i');if(ph){G={i:+ph.dataset.i};showP();lb.showModal()}
