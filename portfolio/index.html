@@ -99,11 +99,12 @@ h2{font:800 clamp(28px,4.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.0
 .cat .proj:first-of-type{padding-top:clamp(36px,5vw,56px)}
 .proj{padding:clamp(44px,6vw,72px) 0 0}
 h3{font:700 clamp(22px,3vw,30px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0}
-.masonry{columns:3;column-gap:14px;margin-top:clamp(28px,4vw,44px)}
-.masonry .ph-i{display:block;width:100%;margin:0 0 14px;break-inside:avoid;border-radius:16px;overflow:hidden;background:#eee;border:0;padding:0;cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.9,.25,1.1)}
+.masonry{display:flex;gap:14px;align-items:flex-start;margin-top:clamp(28px,4vw,44px)}
+.mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.masonry .ph-i{display:block;width:100%;margin:0;border-radius:16px;overflow:hidden;background:#eee;border:0;padding:0;cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.9,.25,1.1)}
 .masonry .ph-i:hover{transform:translateY(-3px)}
 .masonry img{width:100%;height:auto;display:block}
-@media(max-width:700px){.masonry{columns:2;column-gap:10px}.masonry .ph-i{margin-bottom:10px;border-radius:12px}.chead{grid-template-columns:1fr}.chead p{grid-column:1}}
+@media(max-width:700px){.masonry,.mcol{gap:10px}.masonry .ph-i{border-radius:12px}.chead{grid-template-columns:1fr}.chead p{grid-column:1}}
 .cta{margin:clamp(70px,10vw,120px) 0 0;padding:clamp(28px,5vw,48px);border-radius:30px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta h3{font:800 clamp(28px,4.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0}
 .cta p{margin:8px 0 0;color:var(--mute)}
@@ -241,8 +242,16 @@ document.getElementById('projects').innerHTML=CATS.map(([k,n,d],i)=>{
  </div>`}).join('')+`
 <div class="cat" id="photos" data-c="photo">
   <div class="chead"><span class="num">0${CATS.length+1}</span><h2>Selected photos</h2><p>Stills from shoots across sport, automotive and lifestyle.</p></div>
-  <div class="masonry">${SEL.map((f,i)=>`<button class="ph-i" data-i="${i}" aria-label="Open photo"><img src="media/f/${f[0]}-s.jpg" alt="${esc(f[3]||'Photo by Liam Köhler')}" loading="lazy" width="${f[1]}" height="${f[2]}"></button>`).join('')}</div>
+  <div class="masonry" id="masonry"></div>
 </div>`;
+
+/* Fotos: Spalten, Reihenfolge von links nach rechts (immer in die kürzeste Spalte) */
+const tileP=(f,i)=>`<button class="ph-i" data-i="${i}" aria-label="Open photo"><img src="media/f/${f[0]}-s.jpg" alt="${esc(f[3]||'Photo by Liam Köhler')}" loading="lazy" width="${f[1]}" height="${f[2]}"></button>`;
+let lastCols=0;
+const layoutP=()=>{const cols=innerWidth<=700?2:3;if(cols===lastCols)return;lastCols=cols;const C=[...Array(cols)].map(()=>({h:0,html:''}));
+ SEL.forEach((f,i)=>{const k=C.reduce((a,b)=>b.h<a.h-1e-6?b:a);k.html+=tileP(f,i);k.h+=f[2]/f[1]});
+ document.getElementById('masonry').innerHTML=C.map(c=>`<div class="mcol">${c.html}</div>`).join('')};
+layoutP();addEventListener('resize',layoutP);
 
 /* Filter */
 const F=[['sel','Selected',SELECTED.length],...CATS.map(([k,n])=>[k,n,D.filter(p=>p.cat===k).length]),['photo','Photos',SEL.length]];
